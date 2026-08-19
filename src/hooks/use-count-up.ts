@@ -20,7 +20,7 @@ export function useCountUp({
   delay: startDelay = 0,
 }: UseCountUpOptions): string {
   const [value, setValue] = useState(start);
-  const rafRef = useRef<number>();
+  const rafRef = useRef<number>(0);
 
   useEffect(() => {
     const timeout = setTimeout(() => {

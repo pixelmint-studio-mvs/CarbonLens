@@ -7,7 +7,7 @@ import {
   AlertCircle,
   Sparkles,
 } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
+import { Card, CardContent } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { carbonService } from '@/services/carbon-service';

@@ -92,6 +92,16 @@
   --animate-shimmer: shimmer 2s infinite linear;
   --animate-pulse-glow: pulse-glow 3s infinite ease-in-out;
   --animate-float: float 6s infinite ease-in-out;
+
+  /* ── Z-Index Hierarchy ── */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-header: 20;
+  --z-sidebar: 30;
+  --z-dropdown: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-skip: 70;
 }
 
 /* ─── KEYFRAMES ──────────────────────────────────────────────── */
@@ -200,7 +210,7 @@ body {
   top: -100%;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 9999;
+  z-index: var(--z-skip);
   padding: 12px 24px;
   background: var(--color-cl-accent);
   color: var(--color-cl-text-inverse);

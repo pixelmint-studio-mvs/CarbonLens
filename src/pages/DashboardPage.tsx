@@ -22,7 +22,9 @@ import { mockUser } from '@/data/mock-user';
 import { mockRecommendations } from '@/data/mock-recommendations';
 import { getGreeting } from '@/lib/utils';
 
-const container = {
+import type { Variants } from 'framer-motion';
+
+const container: Variants = {
   hidden: { opacity: 0 },
   show: {
     opacity: 1,
@@ -30,7 +32,7 @@ const container = {
   },
 };
 
-const item = {
+const item: Variants = {
   hidden: { opacity: 0, y: 16 },
   show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
 };
@@ -97,7 +99,7 @@ function DashboardPage() {
       </motion.div>
 
       {/* ─── KPI Cards Row ───────────────────────────────── */}
-      <motion.div variants={item} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <motion.div variants={item} className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 min-w-0">
         <KPICard
           title="Total Footprint"
           value={profile.totalFootprint / 1000}
@@ -133,7 +135,7 @@ function DashboardPage() {
       </motion.div>
 
       {/* ─── Score + Breakdown Row ────────────────────────── */}
-      <motion.div variants={item} className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <motion.div variants={item} className="grid grid-cols-1 lg:grid-cols-5 gap-6 min-w-0">
         {/* Carbon Score */}
         <Card className="lg:col-span-2">
           <CardHeader>
@@ -227,7 +229,7 @@ function DashboardPage() {
             View all <ArrowRight className="size-3.5" />
           </Button>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 min-w-0">
           {topRecommendations.map((rec) => (
             <RecommendationCard key={rec.id} recommendation={rec} />
           ))}

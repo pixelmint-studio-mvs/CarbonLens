@@ -40,36 +40,39 @@ function AppLayout() {
 
   return (
     <SidebarContext.Provider value={{ collapsed, setCollapsed }}>
-      <div className="min-h-screen bg-cl-bg">
-        {/* Skip to content — a11y */}
-        <a href="#main-content" className="skip-to-content">
-          Skip to content
-        </a>
+      {/* Skip to content — a11y */}
+      <a href="#main-content" className="skip-to-content">
+        Skip to content
+      </a>
 
-        {/* Desktop Sidebar — hidden on mobile via CSS, always rendered on md+ */}
+      {/*
+        APP SHELL — CSS Grid
+        Desktop: [sidebar-width] [1fr main]
+        Mobile:  single column (sidebar hidden)
+      */}
+      <div
+        className={cn(
+          'app-shell min-h-screen bg-cl-bg',
+          'md:grid transition-[grid-template-columns] duration-300 ease-out',
+          collapsed
+            ? 'md:grid-cols-[68px_minmax(0,1fr)]'
+            : 'md:grid-cols-[260px_minmax(0,1fr)]'
+        )}
+      >
+        {/* Sidebar — grid column on desktop, hidden on mobile */}
         <div className="hidden md:block">
           <Sidebar />
         </div>
 
-        {/*
-          Main content wrapper.
-          On desktop (md+), add left margin to account for the fixed sidebar.
-          On mobile, no margin needed since there's no sidebar.
-        */}
-        <div
-          id="app-main-wrapper"
-          className={cn(
-            'min-h-screen flex flex-col',
-            'transition-[margin] duration-300 ease-out',
-            collapsed ? 'md:ml-[68px]' : 'md:ml-[260px]'
-          )}
-        >
+        {/* Main Layout — fills remaining grid column */}
+        <div className="flex flex-col min-h-screen min-w-0">
           <Topbar />
 
           <main
             id="main-content"
-            className="flex-1 px-4 md:px-6 lg:px-8 py-6 pb-24 md:pb-6 max-w-[1400px] mx-auto w-full"
+            className="flex-1 min-w-0 w-full px-4 md:px-6 lg:px-8 py-6 pb-24 md:pb-6"
           >
+            <div className="w-full max-w-[1400px] mx-auto">
               <ErrorBoundary>
                 <PageTransition>
                   <Routes>
@@ -89,13 +92,14 @@ function AppLayout() {
                   </Routes>
                 </PageTransition>
               </ErrorBoundary>
-            </main>
+            </div>
+          </main>
         </div>
+      </div>
 
-        {/* Mobile bottom nav — visible only below md */}
-        <div className="md:hidden">
-          <MobileNav />
-        </div>
+      {/* Mobile bottom nav — outside grid, fixed to bottom */}
+      <div className="md:hidden">
+        <MobileNav />
       </div>
     </SidebarContext.Provider>
   );

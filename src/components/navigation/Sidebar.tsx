@@ -21,7 +21,7 @@ function Sidebar() {
   return (
     <aside
       className={cn(
-        'fixed left-0 top-0 bottom-0 z-40',
+        'sticky top-0 h-screen',
         'flex flex-col bg-cl-surface border-r border-cl-border',
         'transition-all duration-300 ease-out',
         collapsed ? 'w-[68px]' : 'w-[260px]'
