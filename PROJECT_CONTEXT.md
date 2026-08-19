@@ -42,6 +42,7 @@ Backend Integration.
 - Carbon calculations are pre-calculated in the mock datasets rather than dynamically derived from individual inputs.
 
 # Next Planned Phase
+
 - Build fully functional tracking pages (e.g., Logging an activity) to replace static mocks with interactive forms.
 
 # Architecture Rules
