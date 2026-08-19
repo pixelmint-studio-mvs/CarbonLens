@@ -69,17 +69,62 @@ export interface CarbonProfile {
   topSource: EmissionCategory;
 }
 
-// ─── Emission Factor (prepared for Phase 2) ──────────────────
+// ─── Emission Factor — Phase 2 Enhanced ──────────────────────
 
 export interface EmissionFactor {
   id: string;
   category: EmissionCategory;
   activityType: string;
-  factor: number;        // kg CO₂e per unit
+  factor: number;          // kg CO₂e per unit
   unit: string;
-  source: string;        // Data source reference
+  co2eUnit: string;        // "kg CO₂e"
+  source: string;          // Data source reference
+  sourceVersion: string;   // Version of the source data
+  geography: string;       // "India", "Tamil Nadu", etc.
+  effectiveDate: string;   // ISO date
+  methodology: string;     // Brief description
   region: string;
   lastUpdated: string;
+}
+
+// ─── Normalized Activity (Phase 2) ──────────────────────────
+
+export type ActivitySource = 'parivahan' | 'electricity_board' | 'gas_provider' | 'manual';
+
+export interface NormalizedActivity {
+  id: string;
+  userId: string;
+  source: ActivitySource;
+  category: EmissionCategory;
+  activityType: string;
+  amount: number;
+  unit: string;
+  timestamp: string;
+  metadata: Record<string, unknown>;
+}
+
+// ─── Carbon Calculation Result (Phase 2) ────────────────────
+
+export interface CarbonCalculationResult {
+  activityId: string;
+  activity: NormalizedActivity;
+  factor: EmissionFactor;
+  co2e: number;            // kg CO₂e
+  calculation: string;     // e.g. "742 km × 0.192 kg CO₂e/km"
+  methodology: string;
+  source: string;
+  timestamp: string;
+}
+
+// ─── Carbon Score Breakdown (Phase 2) ───────────────────────
+
+export interface CarbonScoreBreakdown {
+  overall: number;         // 0-100
+  transport: number;       // 0-25
+  energy: number;          // 0-25
+  waste: number;           // 0-25
+  actionConsistency: number; // 0-25
+  label: string;
 }
 
 // ─── Carbon Insight ──────────────────────────────────────────

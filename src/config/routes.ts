@@ -7,6 +7,7 @@ import {
   User,
   Settings,
   Sparkles,
+  Database,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -27,6 +28,8 @@ export const APP_ROUTES = {
 
   // App
   DASHBOARD: '/app/dashboard',
+  CONNECT: '/app/connect',
+  DATA_SOURCES: '/app/sources',
   ACTIVITIES: '/app/activities',
   INSIGHTS: '/app/insights',
   RECOMMENDATIONS: '/app/recommendations',
@@ -39,6 +42,7 @@ export const APP_ROUTES = {
 /** Sidebar navigation items grouped by section */
 export const SIDEBAR_NAV: RouteConfig[] = [
   { path: APP_ROUTES.DASHBOARD, label: 'Dashboard', icon: LayoutDashboard, group: 'OVERVIEW' },
+  { path: APP_ROUTES.DATA_SOURCES, label: 'Data Sources', icon: Database, group: 'DATA' },
   { path: APP_ROUTES.ACTIVITIES, label: 'Activities', icon: Activity, group: 'TRACK' },
   { path: APP_ROUTES.INSIGHTS, label: 'Insights', icon: Lightbulb, group: 'INTELLIGENCE' },
   { path: APP_ROUTES.RECOMMENDATIONS, label: 'Recommendations', icon: Sparkles, group: 'INTELLIGENCE' },

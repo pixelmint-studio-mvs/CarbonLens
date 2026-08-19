@@ -5,13 +5,20 @@ A Smart Cities Carbon Emissions Platform designed to allow individuals, organiza
 Backend Integration.
 
 # Completed Phases
-### Phase: Layout Repair and Fixes
+### Phase 1: Layout Repair and Fixes
 - Built a functional dashboard with interactive charts (Recharts) and animations (Framer Motion).
 - Created visual components for Total Footprint, Carbon Score, Emission Breakdown, and Monthly Trends.
 - Implemented AI-driven insight cards and sustainable recommendations UI.
 - Developed a responsive navigation system with a desktop sidebar and a mobile bottom nav.
 - Repaired the main application shell by transitioning to a robust CSS Grid architecture.
 - Added a z-index hierarchy and enforced layout containment (`min-width: 0`) across views.
+
+### Phase 2: Real-Time Data Intelligence + Mock API Ecosystem
+- Implemented `DataProvider<T>` and simulated mock APIs with network delay for Parivahan, Electricity, Gas, and Identity.
+- Created `DataSourceContext` to manage consent, connections, data syncing, and global state orchestration.
+- Built a Carbon Intelligence Engine (`Normalizer`, `Calculator`, `ScoreEngine`, `PolicyEngine`) to deterministically compute CO₂e with full data provenance.
+- Introduced the "Connect Your Data" Consent flow and a Data Sources management page.
+- Upgraded the Dashboard with live data, a "What-If" simulator, Policy Status tracking, and a Calculation Provenance drawer.
 
 # Current Architecture
 - **Framework:** React 19 + TypeScript + Vite.
@@ -43,7 +50,10 @@ Backend Integration.
 
 # Next Planned Phase
 
-- Build fully functional tracking pages (e.g., Logging an activity) to replace static mocks with interactive forms.
+### Phase 3: Action Engine and Community Layer
+- Implement interactive tracking forms for manual activity logging.
+- Enable goal setting and progress monitoring over time.
+- Develop the Community page with leaderboards and social features.
 
 # Architecture Rules
 - Keep frontend and backend responsibilities clear.

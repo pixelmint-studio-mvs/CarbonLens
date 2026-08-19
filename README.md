@@ -16,12 +16,19 @@ CarbonLens provides a beautifully designed, intuitive platform where users can l
 - **Insights & Recommendations:** Provides personalized, AI-driven suggestions to lower emissions based on activity patterns.
 - **UI/UX Layout:** A responsive, grid-based application shell with a sticky sidebar and contained content areas.
 
-## Newly Implemented Features (Phase: Layout Repair)
-- Fixed structural CSS layout issues by introducing a proper CSS Grid app shell.
-- Converted sidebar from `fixed` to `sticky` positioning, integrating it into the document flow.
-- Added a robust z-index hierarchy system.
-- Ensured container constraints (`min-width: 0`) to prevent charts and cards from causing horizontal overflow.
-- Resolved TypeScript build errors related to Vite config and `useRef`.
+## Project Phases
+- [✓] Phase 1: Layout Repair
+- [✓] Phase 2: Real-Time Data Intelligence + Mock API Ecosystem
+- [ ] Phase 3: Backend Integration (Planned)
+
+## Newly Implemented Features (Phase 2: Real-Time Data Intelligence)
+- Built a Mock API Ecosystem with `DataProvider<T>` interface and simulated network delays for deterministic demo environments.
+- Created simulated API services: `identityService`, `parivahanService`, `electricityService`, and `gasService`.
+- Developed a comprehensive Carbon Intelligence Engine featuring a `Normalizer`, deterministic `Calculator` with full provenance, `Score Engine`, and `Policy Engine`.
+- Implemented `DataSourceContext` for centralized global state management, orchestrating connection sequences and live data syncs.
+- Created the "Connect Your Data" Consent Page for users to authorize access to utility and mobility data.
+- Built the "Connected Data Sources" dashboard for managing integrations, complete with an interactive Intelligence Timeline.
+- Upgraded the main Dashboard with live data hooks, a What-If Simulator, Policy Status integration, and a "Why this number?" calculation provenance drawer.
 
 ## Technology Stack
 - **Frontend Framework:** React 19, TypeScript
@@ -37,13 +44,16 @@ CarbonLens provides a beautifully designed, intuitive platform where users can l
 CarbonLens/
 ├── src/
 │   ├── components/  # Reusable UI, Navigation, and Carbon-specific components
-│   ├── config/      # Application configurations (e.g., routes)
-│   ├── data/        # Mock data for dashboard, users, and activities
-│   ├── hooks/       # Custom React hooks (e.g., use-count-up)
-│   ├── lib/         # Utility functions
-│   ├── pages/       # Main view components (Dashboard, Insights, etc.)
-│   ├── services/    # Data fetching logic (currently stubbed)
-│   ├── types/       # TypeScript interfaces
+  ├── config/      # Application configurations (e.g., routes)
+  ├── context/     # React Context providers (e.g., DataSourceContext)
+  ├── data/        # Mock data for dashboard, users, and activities
+  ├── engine/      # Core business logic: Calculators, Normalizers, Policy Engine
+  ├── hooks/       # Custom React hooks (e.g., use-count-up)
+  ├── lib/         # Utility functions
+  ├── mocks/       # Deterministic mock data structures for API services
+  ├── pages/       # Main view components (Dashboard, Insights, Consent, etc.)
+  ├── services/    # Data fetching logic and simulated API services
+  ├── types/       # TypeScript interfaces for carbon, identity, vehicle, etc.
 │   ├── App.tsx      # Main application entry point and layout shell
 │   ├── main.tsx     # React DOM render point
 │   └── index.css    # Global CSS and Tailwind directives

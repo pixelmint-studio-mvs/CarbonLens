@@ -7,8 +7,11 @@ import { PageTransition } from '@/components/shared/PageTransition';
 import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
 import { APP_ROUTES } from '@/config/routes';
 import { cn } from '@/lib/utils';
+import { DataSourceProvider } from '@/context/DataSourceContext';
 
 import { DashboardPage } from '@/pages/DashboardPage';
+import { ConsentPage } from '@/pages/ConsentPage';
+import { DataSourcesPage } from '@/pages/DataSourcesPage';
 import { ActivitiesPage } from '@/pages/ActivitiesPage';
 import { InsightsPage } from '@/pages/InsightsPage';
 import { RecommendationsPage } from '@/pages/RecommendationsPage';
@@ -77,6 +80,8 @@ function AppLayout() {
                 <PageTransition>
                   <Routes>
                     <Route path={APP_ROUTES.DASHBOARD} element={<DashboardPage />} />
+                    <Route path={APP_ROUTES.CONNECT} element={<ConsentPage />} />
+                    <Route path={APP_ROUTES.DATA_SOURCES} element={<DataSourcesPage />} />
                     <Route path={APP_ROUTES.ACTIVITIES} element={<ActivitiesPage />} />
                     <Route path={APP_ROUTES.INSIGHTS} element={<InsightsPage />} />
                     <Route path={APP_ROUTES.RECOMMENDATIONS} element={<RecommendationsPage />} />
@@ -106,7 +111,11 @@ function AppLayout() {
 }
 
 function App() {
-  return <AppLayout />;
+  return (
+    <DataSourceProvider>
+      <AppLayout />
+    </DataSourceProvider>
+  );
 }
 
 export default App;
